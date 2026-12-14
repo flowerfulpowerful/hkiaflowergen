@@ -1,4 +1,7 @@
 {
+  "game_version": "3.1.8",
+  "data_checked": "2026-12-14",
+  "_comment": "game_version and data_checked record when these numbers were last checked against the game. Not shown on the site.",
   "flowerSettings": {
     "FertilizePatternChance": 0.01,
     "MinigameFlowerLuckPatternChance": 0.05,

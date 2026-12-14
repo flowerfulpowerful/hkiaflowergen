@@ -86,11 +86,28 @@
                 <span class="brand-text">Flower Simulator</span>
             </a>
             
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menu">
                 <i class="fas fa-bars text-white"></i>
             </button>
             
             <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto ms-lg-3 app-view-tabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-app-view="simulator" aria-current="page">
+                            <i class="fas fa-th me-1"></i>Simulator
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-app-view="gardens">
+                            <i class="fas fa-folder-open me-1"></i>My Gardens
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-app-view="collection">
+                            <i class="fas fa-seedling me-1"></i>My Island
+                        </a>
+                    </li>
+                </ul>
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
                         <a class="nav-link" href="#" id="howToButton">
@@ -113,32 +130,71 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="container-fluid py-4">
+    <main class="container-fluid py-4" id="simulatorView">
+        <!-- Getting started (first visit) -->
+        <section class="welcome-card mb-4" id="welcomeCard" aria-labelledby="welcomeTitle" hidden>
+            <div class="welcome-head">
+                <div>
+                    <h2 class="welcome-title" id="welcomeTitle">Welcome to your flower garden</h2>
+                    <p class="welcome-sub mb-0">Three steps to a plan for your island. You can do them in any order.</p>
+                </div>
+                <button type="button" class="btn btn-link welcome-hide" data-welcome="hide">Hide this</button>
+            </div>
+            <ol class="welcome-steps">
+                <li class="welcome-step" data-step="patch">
+                    <span class="welcome-num" aria-hidden="true">1</span>
+                    <div class="welcome-body">
+                        <strong>Pick your patch</strong>
+                        <span>Choose the plot you're planting on, so only flowers that grow there are offered.</span>
+                    </div>
+                    <button type="button" class="btn btn-outline-pink btn-sm rounded-pill" data-welcome="patch">Choose patch</button>
+                </li>
+                <li class="welcome-step" data-step="inventory">
+                    <span class="welcome-num" aria-hidden="true">2</span>
+                    <div class="welcome-body">
+                        <strong>Add the flowers you own</strong>
+                        <span>Plans start from your own flowers. Quickest: plant them on the grid, then press "Add my grid flowers".</span>
+                    </div>
+                    <button type="button" class="btn btn-outline-pink btn-sm rounded-pill" data-welcome="inventory">Open inventory</button>
+                </li>
+                <li class="welcome-step" data-step="plan">
+                    <span class="welcome-num" aria-hidden="true">3</span>
+                    <div class="welcome-body">
+                        <strong>Get your plan</strong>
+                        <span>One new flower to aim for on each patch, with a layout to plant.</span>
+                    </div>
+                    <button type="button" class="btn btn-pink btn-sm rounded-pill" data-welcome="plan">Open planner</button>
+                </li>
+            </ol>
+            <p class="welcome-foot small mb-0">Want one particular flower? Press <strong>Create</strong> for its recipe, or <strong>Plan</strong> to see what you can make on this patch.</p>
+        </section>
         <!-- Control Panel -->
         <div class="row mb-4">
             <div class="col-12">
-                <div class="control-panel bg-white rounded-4 shadow-sm p-3">
-                    <div class="row g-3 align-items-center">
-                        <!-- Grid Controls -->
-                        <div class="col-12 col-md-6 col-lg-2">
-                            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
-                                <button class="btn btn-outline-pink rounded-pill" id="clearGridButton">
-                                    <i class="fas fa-trash-alt me-1"></i>Clear Grid
+                <div class="control-panel toolbar rounded-4 p-3" id="toolbarPanel">
+                    <div class="toolbar-groups" id="toolbarGroups">
+                        <section class="toolbar-group toolbar-make" aria-labelledby="tbMake">
+                            <h2 class="toolbar-label" id="tbMake">Flowers</h2>
+                            <div class="toolbar-row analyze-actions-row">
+                                <button type="button" class="btn btn-pink rounded-pill" id="analyzeButton" title="Percentages for every spot on the grid">
+                                    <i class="fas fa-seedling me-1" aria-hidden="true"></i>Analyze
                                 </button>
-                                <button class="btn btn-outline-pink rounded-pill" id="customizeButton">
-                                    <i class="fas fa-cog me-1"></i>Customize
+                                <button type="button" class="btn btn-green rounded-pill" id="planMissingButton" title="New flowers I can make on this patch from flowers I own">
+                                    <i class="fas fa-wand-magic-sparkles me-1" aria-hidden="true"></i>Plan
                                 </button>
-                                <button class="btn btn-outline-pink rounded-pill" id="glossaryButton">
-                                    <i class="fas fa-book me-1"></i>Glossary
+                                <button type="button" class="btn btn-green rounded-pill" id="createFlowerButton" title="Create a Flower: the recipe for any flower you want">
+                                    <i class="fas fa-lightbulb me-1" aria-hidden="true"></i>Create
+                                </button>
+                                <button type="button" class="btn btn-outline-pink rounded-pill" id="forecastButton" title="How many days until a flower shows up">
+                                    <i class="fas fa-chart-line me-1" aria-hidden="true"></i>Forecast
                                 </button>
                             </div>
-                        </div>
+                        </section>
 
-                        <!-- Mode Controls -->
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <div class="mode-controls-container d-flex flex-column flex-md-column gap-2 justify-content-center justify-content-md-center">
-                                <!-- Paint Mode Toggle -->
-                                <div class="paint-mode-switch-container d-flex justify-content-center justify-content-md-center">
+                        <section class="toolbar-group toolbar-mode" aria-labelledby="tbMode">
+                            <h2 class="toolbar-label" id="tbMode">Mode</h2>
+                            <div class="mode-controls-container">
+                                <div class="paint-mode-switch-container">
                                     <div class="paint-mode-switch">
                                         <input class="form-check-input" type="checkbox" id="paintModeToggle">
                                         <label class="form-check-label" for="paintModeToggle">
@@ -152,7 +208,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Paint Mode Indicators -->
                                 <div class="paint-mode-indicators" id="paintModeIndicators" style="display: none;">
                                     <div class="paint-mode-indicator clickable" id="disableModeIndicator" title="Click to switch to disable mode">
                                         <i class="fas fa-ban"></i>
@@ -168,8 +223,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Edit/View Mode Switch -->
-                                <div class="mode-switch-container d-flex justify-content-center justify-content-md-center">
+                                <div class="mode-switch-container">
                                     <div class="mode-switch">
                                         <input class="form-check-input" type="checkbox" id="viewModeToggle">
                                         <label class="form-check-label" for="viewModeToggle">
@@ -183,41 +237,55 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </section>
 
-                        <!-- Analysis and Indicators -->
-                        <div class="col-12 col-lg-6">
-                            <div class="d-flex flex-column align-items-center">
-                                <!-- Percentage Mode Indicators -->
-                                <div class="percentage-indicators mb-3">
-                                    <div class="indicator-item clickable" id="greenhouseIndicator" title="Click to toggle Greenhouse Percentages">
-                                        <i class="fas fa-seedling"></i>
-                                    </div>
-
-                                    <div class="indicator-item clickable" id="eventIndicator" title="Click to toggle Event Mode">
-                                        <i class="fas fa-calendar-alt"></i>
-                                    </div>
-                                </div>
-                                
-                                <!-- Event Status Text -->
-                                <div class="event-status-text mb-3" id="eventStatusText" style="display: none;">
-                                    <div class="badge event-badge px-3 py-2 rounded-pill">
-                                        <i class="fas fa-calendar-alt me-1"></i>
-                                        <span id="eventStatusTextContent">Event Active</span>
-                                    </div>
-                                </div>
-                                
-                                <div class="analyze-actions-row d-flex align-items-center justify-content-center gap-2 w-100">
-                                    <button type="button" class="create-flower-circle-btn" id="createFlowerButton" title="Create a Flower" aria-label="Create a Flower">
-                                        <i class="fas fa-lightbulb" aria-hidden="true"></i>
-                                    </button>
-                                    <button class="btn btn-pink rounded-pill" id="analyzeButton">
-                                        <i class="fas fa-seedling me-1"></i>Analyze Flowers
-                                    </button>
+                        <section class="toolbar-group toolbar-toggles" aria-labelledby="tbOdds">
+                            <h2 class="toolbar-label" id="tbOdds">Toggles</h2>
+                            <div class="toolbar-row percentage-indicators">
+                                <button type="button" class="indicator-item clickable" id="greenhouseIndicator" aria-pressed="false" title="Greenhouse percentages on or off">
+                                    <i class="fas fa-seedling" aria-hidden="true"></i><span>Greenhouse</span>
+                                </button>
+                                <button type="button" class="indicator-item clickable" id="eventIndicator" aria-pressed="false" title="Event percentages on or off">
+                                    <i class="fas fa-calendar-alt" aria-hidden="true"></i><span>Event</span>
+                                </button>
+                            </div>
+                            <div class="event-status-text mt-2" id="eventStatusText" style="display: none;">
+                                <div class="badge event-badge px-3 py-2 rounded-pill">
+                                    <i class="fas fa-calendar-alt me-1" aria-hidden="true"></i>
+                                    <span id="eventStatusTextContent">Event Active</span>
                                 </div>
                             </div>
-                        </div>
+                        </section>
+
+                        <section class="toolbar-group" aria-labelledby="tbGarden">
+                            <h2 class="toolbar-label" id="tbGarden">Controls</h2>
+                            <div class="toolbar-row">
+                                <button type="button" class="btn btn-outline-pink rounded-pill btn-sm-tool" id="undoButton" title="Undo (Ctrl/Cmd+Z)" disabled>
+                                    <i class="fas fa-undo me-1" aria-hidden="true"></i>Undo
+                                </button>
+                                <button type="button" class="btn btn-outline-pink rounded-pill btn-sm-tool" id="redoButton" title="Redo (Ctrl/Cmd+Shift+Z)" disabled>
+                                    <i class="fas fa-redo me-1" aria-hidden="true"></i>Redo
+                                </button>
+                                <button type="button" class="btn btn-outline-pink rounded-pill btn-sm-tool" id="quickSaveGardenButton" title="Save this garden to My Gardens">
+                                    <i class="fas fa-save me-1" aria-hidden="true"></i>Save
+                                </button>
+                            </div>
+                            <div class="toolbar-row toolbar-row-extra mt-2">
+                                <button type="button" class="btn btn-outline-pink rounded-pill btn-sm-tool" id="customizeButton">
+                                    <i class="fas fa-cog me-1" aria-hidden="true"></i>Customize
+                                </button>
+                                <button type="button" class="btn btn-outline-pink rounded-pill btn-sm-tool" id="glossaryButton">
+                                    <i class="fas fa-book me-1" aria-hidden="true"></i>Glossary
+                                </button>
+                                <button type="button" class="btn btn-outline-danger-soft rounded-pill btn-sm-tool" id="clearGridButton">
+                                    <i class="fas fa-trash-alt me-1" aria-hidden="true"></i>Clear
+                                </button>
+                            </div>
+                        </section>
                     </div>
+                    <button type="button" class="toolbar-more" id="toolbarMoreButton" aria-expanded="false" aria-controls="toolbarGroups">
+                        <i class="fas fa-sliders-h" aria-hidden="true"></i><span>More</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -231,6 +299,12 @@
                             <i class="fas fa-th me-2"></i><span id="gridTitleDisplay">Flower Breeding Grid</span>
                             <small class="text-muted ms-2" id="gridSizeDisplay">5x5</small>
                         </h5>
+
+                        <div class="patch-bar">
+                            <label class="patch-bar-label" for="patchPicker"><i class="fas fa-map-marker-alt me-1"></i>Patch</label>
+                            <select class="form-select form-select-sm patch-picker" id="patchPicker" aria-describedby="patchPickerHint"></select>
+                            <span class="visually-hidden" id="patchPickerHint">Each patch keeps its own garden. A check mark means flowers are saved on that patch.</span>
+                        </div>
                         
                         <!-- Scroll indicator above controls -->
                         <div class="scroll-indicator" id="scrollIndicator">
@@ -254,6 +328,220 @@
             </div>
                                     </div>
     </main>
+
+    <!-- My Gardens -->
+    <section class="container-fluid py-4" id="gardensView" hidden>
+        <div class="gardens-page bg-white rounded-4 shadow-sm p-3 p-md-4">
+            <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+                <h2 class="gardens-heading mb-0"><i class="fas fa-folder-open me-2"></i>My Gardens</h2>
+                <span class="text-muted small" id="gardensCount"></span>
+            </div>
+
+            <div class="gardens-save-form mb-4">
+                <label class="form-label fw-semibold" for="saveGardenName">Save the garden that's in the simulator</label>
+                <div class="row g-2">
+                    <div class="col-12 col-md-4">
+                        <input type="text" class="form-control" id="saveGardenName" maxlength="60" placeholder="Name, e.g. Resort blue ombre">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <input type="text" class="form-control" id="saveGardenNotes" maxlength="300" placeholder="Notes (optional), e.g. waiting on Sky Speckled">
+                    </div>
+                    <div class="col-12 col-md-2 d-grid">
+                        <button type="button" class="btn btn-pink rounded-pill" id="saveGardenButton">
+                            <i class="fas fa-save me-1"></i>Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                <input type="search" class="form-control gardens-search" id="gardensSearch" placeholder="Search names, notes, flowers" aria-label="Search saved gardens">
+                <select class="form-select gardens-sort" id="gardensSort" aria-label="Sort saved gardens">
+                    <option value="updated">Recently changed</option>
+                    <option value="name">Name A–Z</option>
+                </select>
+                <div class="ms-auto d-flex gap-2">
+                    <button type="button" class="btn btn-outline-pink rounded-pill btn-sm" id="downloadBackupButton" title="Download every saved garden as a file">
+                        <i class="fas fa-download me-1"></i>Download backup
+                    </button>
+                    <label class="btn btn-outline-pink rounded-pill btn-sm mb-0" title="Add gardens from a backup file">
+                        <i class="fas fa-upload me-1"></i>Restore backup
+                        <input type="file" id="restoreBackupInput" accept="application/json,.json" hidden>
+                    </label>
+                </div>
+            </div>
+
+            <div class="gardens-list" id="gardensList"></div>
+
+            <p class="text-muted small mt-3 mb-0">
+                <i class="fas fa-info-circle me-1"></i>Gardens are stored in this browser only. Download a backup to keep them safe or move them to another device.
+            </p>
+        </div>
+    </section>
+
+    <section class="container-fluid py-4" id="collectionView" hidden>
+        <div class="gardens-page collection-page bg-white rounded-4 shadow-sm p-3 p-md-4">
+            <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+                <h2 class="gardens-heading mb-0"><i class="fas fa-seedling me-2"></i>My Island</h2>
+                <span class="text-muted small">Your flowers, your patches and your collection in one place</span>
+            </div>
+
+            <nav class="island-tabs mb-4" role="tablist" aria-label="My Island sections">
+                <button type="button" class="island-tab is-active" role="tab" aria-selected="true" data-island-tab="planner" id="islandTab-planner" aria-controls="islandPane-planner"><i class="fas fa-map-marked-alt"></i><span>Planner</span></button>
+                <button type="button" class="island-tab" role="tab" aria-selected="false" data-island-tab="collection" id="islandTab-collection" aria-controls="islandPane-collection" tabindex="-1"><i class="fas fa-book-open"></i><span>Collection</span></button>
+                <button type="button" class="island-tab" role="tab" aria-selected="false" data-island-tab="inventory" id="islandTab-inventory" aria-controls="islandPane-inventory" tabindex="-1"><i class="fas fa-box-open"></i><span>Inventory</span></button>
+                <button type="button" class="island-tab" role="tab" aria-selected="false" data-island-tab="patches" id="islandTab-patches" aria-controls="islandPane-patches" tabindex="-1"><i class="fas fa-map"></i><span>Patches</span></button>
+                <button type="button" class="island-tab" role="tab" aria-selected="false" data-island-tab="backup" id="islandTab-backup" aria-controls="islandPane-backup" tabindex="-1"><i class="fas fa-file-download"></i><span>Backup</span></button>
+            </nav>
+
+            <div class="island-pane" id="islandPane-planner" role="tabpanel" aria-labelledby="islandTab-planner">
+                <div class="planner-head">
+                    <div>
+                        <p class="island-intro mb-2">One new flower to aim for on each patch you've unlocked.</p>
+                        <ol class="flow-steps" aria-label="How your plan is made">
+                            <li><span class="flow-icon is-sky"><i class="fas fa-box-open" aria-hidden="true"></i></span><span class="flow-text"><strong>Your inventory</strong><span>Plans start from flowers you own</span></span></li>
+                            <li><span class="flow-icon is-rose"><i class="fas fa-star" aria-hidden="true"></i></span><span class="flow-text"><strong>Best next flowers</strong><span>One cross away; starred and new colors first</span></span></li>
+                            <li><span class="flow-icon is-leaf"><i class="fas fa-map-marked-alt" aria-hidden="true"></i></span><span class="flow-text"><strong>One per patch</strong><span>Each unlocked patch gets a target and layout</span></span></li>
+                            <li><span class="flow-icon is-lilac"><i class="fas fa-check" aria-hidden="true"></i></span><span class="flow-text"><strong>Plant &amp; check daily</strong><span>Layout → Plant, then Got it when it spawns</span></span></li>
+                        </ol>
+                        <p class="small text-muted mb-0" id="plannerEvent"></p>
+                    </div>
+                    <button type="button" class="btn btn-green rounded-pill" id="plannerRunButton"><i class="fas fa-magic me-1"></i><span>Make my plan</span></button>
+                </div>
+                <div id="plannerStatus" class="planner-status" aria-live="polite"></div>
+                <div class="planner-cards" id="plannerCards"></div>
+                <div id="plannerIdle" class="mt-3"></div>
+                <details class="planner-notes mt-3">
+                    <summary>How the plan works</summary>
+                    <ul class="small mb-0">
+                        <li>Each patch gets one target. New solid colors come first because each one opens up more patterns, then the best chance per fertilized day. Flowers you starred on Collection go to the top.</li>
+                        <li>The chance is "at least one spawns on this patch on a day you fertilize everything", from the same layout search and percentages as Create a Flower.</li>
+                        <li>The Greenhouse is kept for extremophiles and for event flowers whose event isn't on. While the event you pick in Settings is on, its flower grows outdoors and can use up to 3 patches.</li>
+                        <li>Updating keeps a patch's target while it's still missing and the flowers planted there still serve it.</li>
+                        <li>The trash button takes one patch out of the plan; Clear plan removes them all. Update plan gives empty patches a new target.</li>
+                        <li>The arrows button moves a plan to another unlocked patch where the flower and its parents grow, with a new layout for that shape. Update plan leaves it there.</li>
+                        <li>Want a flower of your own choosing? In Create a Flower, pick a patch, generate plans and press <strong>Add to Planner</strong> on a layout. It's marked "From Create" and stays through updates until you get the flower.</li>
+                        <li>Fillers are off: a filler next to a spawn spot changes that spot's percentages, and there's no solid check that it doesn't.</li>
+                        <li>Event dates aren't guessed. The plan uses the event you choose in Settings.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="island-pane" id="islandPane-collection" role="tabpanel" aria-labelledby="islandTab-collection" hidden>
+            <div class="cc-stats mb-4">
+                <div class="cc-stat"><div class="cc-stat-label">Collected</div><div class="cc-stat-value" id="ccOwned">0</div><div class="cc-stat-sub" id="ccOwnedSub"></div></div>
+                <div class="cc-stat"><div class="cc-stat-label">Solid colors</div><div class="cc-stat-value" id="ccSolids">0</div><div class="cc-stat-sub" id="ccSolidsSub"></div></div>
+                <div class="cc-stat"><div class="cc-stat-label">Patterns &amp; effects</div><div class="cc-stat-value" id="ccCombos">0</div><div class="cc-stat-sub" id="ccCombosSub"></div></div>
+                <div class="cc-stat"><div class="cc-stat-label">Targets</div><div class="cc-stat-value" id="ccTargets">0</div><div class="cc-stat-sub" id="ccTargetsSub"></div></div>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="cc-heading">Targets</h3>
+                <div id="collectionTargets" class="cc-targets"></div>
+            </div>
+
+            <h3 class="cc-heading">Checklist</h3>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <label class="visually-hidden" for="collectionType">Flower</label>
+                <select class="form-select cc-type-select" id="collectionType"></select>
+                <span class="cc-legend small text-muted">
+                    <span><span class="cc-key cc-key-owned"><i class="fas fa-check"></i></span>collected</span>
+                    <span><span class="cc-key cc-key-partial">3</span>some secondary colors</span>
+                    <span><span class="cc-key cc-key-missing"></span>missing</span>
+                    <span><i class="fas fa-star cc-star-key"></i> target</span>
+                </span>
+            </div>
+            <p class="small text-muted mb-2" id="collectionTypeNote" hidden></p>
+            <div class="cc-checklist">
+                <div class="cc-matrix" id="collectionMatrix"></div>
+                <div class="cc-detail" id="collectionDetail" aria-live="polite"></div>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class="col-12 col-lg-7">
+                    <h3 class="cc-heading">Progress</h3>
+                    <div class="forecast-chart-wrap cc-chart-wrap">
+                        <svg id="collectionChart" class="forecast-chart" role="img" tabindex="0" hidden></svg>
+                        <div class="forecast-tooltip" id="collectionTooltip" hidden><div class="fc-tip-value"></div><div class="fc-tip-label"></div></div>
+                        <p class="text-muted small mb-0" id="collectionChartEmpty"></p>
+                    </div>
+                    <details class="mt-2 forecast-table-toggle">
+                        <summary>Show as a table</summary>
+                        <table class="table table-sm forecast-table mt-2"><thead><tr><th scope="col">Day</th><th scope="col">Collected</th></tr></thead><tbody id="collectionChartTable"></tbody></table>
+                    </details>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <h3 class="cc-heading">Recent finds</h3>
+                    <ul class="cc-history list-unstyled mb-0" id="collectionHistoryList"></ul>
+                </div>
+            </div>
+
+                <p class="text-muted small mt-3 mb-0">
+                    <i class="fas fa-info-circle me-1"></i>Stored in this browser. Download an Island file from Backup to keep it safe.
+                </p>
+            </div>
+
+            <div class="island-pane" id="islandPane-inventory" role="tabpanel" aria-labelledby="islandTab-inventory" hidden>
+                <p class="island-intro">How many of each flower you have in total, planted or not. Flowers planted in your saved patch gardens show as planted, and the rest as free. A flower counts as collected while you have at least one.</p>
+                <div class="row g-4">
+                    <div class="col-12 col-xl-5">
+                        <h3 class="cc-heading">Add flowers</h3>
+                    <div class="cc-find-form">
+                        <div class="row g-2">
+                            <div class="col-6"><label class="form-label small mb-1" for="findType">Flower</label><select class="form-select form-select-sm" id="findType"></select></div>
+                            <div class="col-6"><label class="form-label small mb-1" for="findMain">Main color</label><select class="form-select form-select-sm" id="findMain"></select></div>
+                            <div class="col-6"><label class="form-label small mb-1" for="findPattern">Pattern or effect</label><select class="form-select form-select-sm" id="findPattern"></select></div>
+                            <div class="col-6"><label class="form-label small mb-1" for="findSecondary">Secondary</label><select class="form-select form-select-sm" id="findSecondary"></select></div>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-end gap-2 mt-2">
+                            <div><label class="form-label small mb-1" for="findCount">How many</label><input type="number" min="1" value="1" class="form-control form-control-sm cc-count-input" id="findCount"></div>
+                            <button type="button" class="btn btn-pink btn-sm rounded-pill" id="findAddButton"><i class="fas fa-plus me-1"></i>Add to inventory</button>
+                            <button type="button" class="btn btn-outline-pink btn-sm rounded-pill ms-auto" id="findFromGridButton" title="Copy every flower on the simulator grid into your inventory"><i class="fas fa-th me-1"></i>Add my grid's flowers</button>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="col-12 col-xl-7">
+                        <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+                            <h3 class="cc-heading mb-0">Your flowers</h3>
+                            <span class="small text-muted" id="invSummary"></span>
+                        </div>
+                        <div class="inv-filters row g-2 my-2">
+                            <div class="col-6 col-md-3"><label class="form-label small mb-1" for="invFilterType">Flower</label><select class="form-select form-select-sm" id="invFilterType"></select></div>
+                            <div class="col-6 col-md-3"><label class="form-label small mb-1" for="invFilterMain">Main color</label><select class="form-select form-select-sm" id="invFilterMain"></select></div>
+                            <div class="col-6 col-md-3"><label class="form-label small mb-1" for="invFilterPattern">Pattern or effect</label><select class="form-select form-select-sm" id="invFilterPattern"></select></div>
+                            <div class="col-6 col-md-3"><label class="form-label small mb-1" for="invFilterSecondary">Secondary</label><select class="form-select form-select-sm" id="invFilterSecondary"></select></div>
+                        </div>
+                        <div class="form-check form-switch small mb-2">
+                            <input class="form-check-input" type="checkbox" id="invShowZero">
+                            <label class="form-check-label" for="invShowZero">Include previously owned flowers <span class="text-muted">(count 0)</span></label>
+                        </div>
+                        <div class="inv-list" id="invList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="island-pane" id="islandPane-patches" role="tabpanel" aria-labelledby="islandTab-patches" hidden>
+                <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+                    <p class="island-intro mb-2">Tick the patches you have unlocked in your game. Everything starts ticked, so nothing is hidden until you choose. The planner only uses patches you have.</p>
+                    <span class="small fw-semibold" id="patchesSummary"></span>
+                </div>
+                <div class="patch-areas" id="patchAreas"></div>
+            </div>
+
+            <div class="island-pane" id="islandPane-backup" role="tabpanel" aria-labelledby="islandTab-backup" hidden>
+                <p class="island-intro">An Island file holds your inventory, targets, find history and unlocked patches. Use it to keep a copy or move to another device. Sound, dark mode and other settings stay in this browser. Saved gardens have their own backup on My Gardens.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-pink rounded-pill" id="farmDownloadButton"><i class="fas fa-download me-1"></i>Download Island file</button>
+                    <label class="btn btn-outline-pink rounded-pill mb-0">
+                        <i class="fas fa-upload me-1"></i>Restore Island file
+                        <input type="file" id="farmRestoreInput" accept="application/json,.json" hidden>
+                    </label>
+                </div>
+                <p class="small text-muted mt-2 mb-0">Restoring replaces your current inventory and patches with the file's. Download a copy first if you're not sure.</p>
+            </div>
+
+        </div>
+    </section>
 
     <!-- Flower Details Modal -->
     <div class="modal fade" id="flowerModal" tabindex="-1">
@@ -426,12 +714,12 @@
                 </div>
                 <div class="modal-body p-4 create-flower-modal-body">
                     <div class="analysis-summary bg-light-pink rounded-3 p-3 mb-4 create-flower-intro">
-                        <h6 class="mb-2">
-                            <i class="fas fa-info-circle me-2"></i>Achieve your Target Flower!
-                        </h6>
-                        <p class="mb-0 create-flower-intro-lead">
-                            Choose a flower allowed on your current plot, then generate ranked breeding recipes (including fertilize-to-default-pattern and multi-step chains) plus layouts for the final breed step.
-                        </p>
+                        <ol class="flow-steps" aria-label="How Create works">
+                            <li><span class="flow-icon is-rose"><i class="fas fa-bullseye" aria-hidden="true"></i></span><span class="flow-text"><strong>Pick a flower</strong><span>Type, color, pattern below</span></span></li>
+                            <li><span class="flow-icon is-leaf"><i class="fas fa-search" aria-hidden="true"></i></span><span class="flow-text"><strong>Generate Plans</strong><span>Step-by-step recipes</span></span></li>
+                            <li><span class="flow-icon is-sky"><i class="fas fa-th" aria-hidden="true"></i></span><span class="flow-text"><strong>Apply Layout</strong><span>Plants the parents for you</span></span></li>
+                            <li><span class="flow-icon is-lilac"><i class="fas fa-seedling" aria-hidden="true"></i></span><span class="flow-text"><strong>Fertilize &amp; wait</strong><span>It can spawn next to them</span></span></li>
+                        </ol>
                         <div class="form-text mt-2" id="createFlowerContextNote">
                             <i class="fas fa-info-circle me-1"></i>Target flowers are limited to this plot. Recipe parents may include flowers from other regions when needed for color/pattern transfer.
                         </div>
@@ -586,6 +874,13 @@
                                         Include flowers already on my grid as available parents
                                     </label>
                                 </div>
+                                <div class="mt-2">
+                                    <label class="form-label small fw-semibold mb-1" for="createStartFrom">Plans can start from</label>
+                                    <select class="form-select form-select-sm create-start-from" id="createStartFrom">
+                                        <option value="owned">Only flowers I own (My Island inventory)</option>
+                                        <option value="defaults">My inventory plus every wild default color</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
 
@@ -613,9 +908,20 @@
                     </div>
 
                     <div class="results-container">
-                        <h6 class="mb-3">
-                            <i class="fas fa-seedling me-2"></i>Breeding Plans
-                        </h6>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                            <h6 class="mb-0">
+                                <i class="fas fa-seedling me-2"></i>Breeding Plans
+                            </h6>
+                            <div class="d-flex align-items-center gap-2">
+                                <label for="createFlowerSort" class="small text-muted mb-0">Sort by</label>
+                                <select class="form-select form-select-sm create-flower-sort" id="createFlowerSort">
+                                    <option value="recommended">Recommended</option>
+                                    <option value="fastest">Fastest</option>
+                                    <option value="steps">Fewest steps</option>
+                                    <option value="starting">Fewest starting flowers</option>
+                                </select>
+                            </div>
+                        </div>
                         <div class="results-list create-flower-results" id="createFlowerPlansList">
                             <div class="text-muted text-center py-3">Enter a target flower and click Generate Plans.</div>
                         </div>
@@ -690,6 +996,110 @@
             </div>
         </div>
 </div>
+
+    <!-- Forecast Modal -->
+    <!-- Island planner: one patch -->
+    <div class="modal fade" id="patchPlanModal" tabindex="-1" aria-labelledby="patchPlanTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content border-0 rounded-4">
+                <div class="modal-header bg-pink-gradient text-white border-0 rounded-top-4">
+                    <h5 class="modal-title" id="patchPlanTitle"></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="patchPlanBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plan my missing flowers -->
+    <div class="modal fade" id="missingModal" tabindex="-1" aria-labelledby="missingModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content border-0 rounded-4">
+                <div class="modal-header bg-pink-gradient text-white border-0 rounded-top-4">
+                    <h5 class="modal-title" id="missingModalTitle"><i class="fas fa-magic me-2"></i>What can I make on <span id="missingPatch"></span>?</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small mb-2">New flowers you can make <strong>on this patch</strong> from flowers you own, one step away. New solid colors come first, because each one opens up more patterns. Press <strong>Plan</strong> for the full recipe and the best layout.</p>
+                    <div id="missingStatus" class="mb-2"></div>
+                    <div class="missing-filters" role="group" aria-label="Show">
+                        <button type="button" class="missing-filter is-active" data-missing-filter="all" aria-pressed="true">All <span class="missing-count"></span></button>
+                        <button type="button" class="missing-filter" data-missing-filter="solid" aria-pressed="false">New colors <span class="missing-count"></span></button>
+                        <button type="button" class="missing-filter" data-missing-filter="pattern" aria-pressed="false">Patterns &amp; effects <span class="missing-count"></span></button>
+                    </div>
+                    <ul class="missing-list list-unstyled mb-0" id="missingList"></ul>
+                    <div id="missingSkipped" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="forecastModal" tabindex="-1" aria-labelledby="forecastModalTitle">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content border-0 rounded-4">
+                <div class="modal-header bg-pink-gradient text-white border-0 rounded-top-4">
+                    <h5 class="modal-title" id="forecastModalTitle">
+                        <i class="fas fa-chart-line me-2"></i>Forecast
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="forecastEmpty" class="text-center text-muted py-4" hidden>
+                        <i class="fas fa-seedling fa-2x mb-2"></i>
+                        <p class="mb-0">Nothing can grow yet. Place flowers next to empty plots, then try again.</p>
+                    </div>
+                    <div id="forecastBody">
+                        <p class="text-muted small mb-3" id="forecastOverview"></p>
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-8">
+                                <label class="form-label fw-semibold" for="forecastTarget">Flower</label>
+                                <select class="form-select" id="forecastTarget"></select>
+                            </div>
+                        </div>
+
+                        <div class="forecast-stats mb-3">
+                            <div class="forecast-stat">
+                                <div class="forecast-stat-label">50% chance by</div>
+                                <div class="forecast-stat-value" id="forecastMedian">—</div>
+                            </div>
+                            <div class="forecast-stat">
+                                <div class="forecast-stat-label">90% chance by</div>
+                                <div class="forecast-stat-value" id="forecastP90">—</div>
+                            </div>
+                            <div class="forecast-stat">
+                                <div class="forecast-stat-label">Average wait</div>
+                                <div class="forecast-stat-value" id="forecastExpected">—</div>
+                            </div>
+                        </div>
+
+                        <div class="forecast-chart-wrap">
+                            <svg id="forecastChart" class="forecast-chart" role="img" tabindex="0" focusable="true"></svg>
+                            <div id="forecastTooltip" class="forecast-tooltip" hidden>
+                                <div class="fc-tip-value"></div>
+                                <div class="fc-tip-label"></div>
+                            </div>
+                        </div>
+                        <p class="small text-muted mt-1 mb-2" id="forecastPlots"></p>
+
+                        <details class="forecast-table-toggle mb-3">
+                            <summary>Show as a table</summary>
+                            <div class="forecast-table-scroll">
+                                <table class="table table-sm forecast-table mb-0">
+                                    <thead><tr><th scope="col">Day</th><th scope="col">Chance of at least one by then</th></tr></thead>
+                                    <tbody id="forecastTableBody"></tbody>
+                                </table>
+                            </div>
+                        </details>
+
+                        <div class="form-text">
+                            <p class="mb-1"><i class="fas fa-info-circle me-1"></i>Assumes you clear unwanted spawns every day so plots stay empty, and the grid doesn't change.</p>
+                            <p class="mb-0" id="forecastTimerNote" hidden></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Settings Modal -->
     <div class="modal fade" id="settingsModal" tabindex="-1">
@@ -901,317 +1311,176 @@
     </div>
     
     <!-- How to Use Modal -->
-    <div class="modal fade" id="howToModal" tabindex="-1">
-        <div class="modal-dialog modal-xl">
+    <div class="modal fade" id="howToModal" tabindex="-1" aria-labelledby="howToTitle" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down">
             <div class="modal-content border-0 rounded-4">
                 <div class="modal-header bg-pink-gradient text-white border-0 rounded-top-4">
-                    <h5 class="modal-title">
-                        <i class="fas fa-question-circle me-2"></i>How to Use
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <h5 class="modal-title" id="howToTitle"><i class="fas fa-question-circle me-2"></i>How to Use</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4">
-                    <div class="row g-4">
-                        <!-- Getting Started -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#gettingStartedCollapse" aria-expanded="false" aria-controls="gettingStartedCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-play-circle me-2"></i>Getting Started
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="gettingStartedCollapse">
-                                    <ol class="list-group list-group-numbered">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Customize Grid:</strong> Click "Customize" to open the grid details panel and access other settings.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Place Flower:</strong> Click on any empty grid cell to place your flower.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Select Flower:</strong> Choose your flower type, primary color, pattern/effect, and secondary color.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Analyze Results:</strong> Use "Analyze Flowers" to see breeding possibilities and percentages for the entire grid.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Create a Flower:</strong> Use the lightbulb button to open CAF — enter a target flower for ranked breeding recipes and Apply-to-grid layouts. See the Create a Flower section below for details.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>View Details:</strong> Click on any cell in View Mode to see detailed breeding information for that individual cell.
-                                        </li>
-                                    </ol>
+                <div class="modal-body howto">
+                    <ul class="nav howto-tabs" role="tablist">
+                        <li class="nav-item" role="presentation"><button class="nav-link active" id="howtoTab-start" data-bs-toggle="tab" data-bs-target="#howtoStart" type="button" role="tab" aria-controls="howtoStart" aria-selected="true"><i class="fas fa-seedling" aria-hidden="true"></i>Start</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="howtoTab-grid" data-bs-toggle="tab" data-bs-target="#howtoGrid" type="button" role="tab" aria-controls="howtoGrid" aria-selected="false"><i class="fas fa-th" aria-hidden="true"></i>Grid</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="howtoTab-tools" data-bs-toggle="tab" data-bs-target="#howtoTools" type="button" role="tab" aria-controls="howtoTools" aria-selected="false"><i class="fas fa-sliders-h" aria-hidden="true"></i>Toolbar</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="howtoTab-tips" data-bs-toggle="tab" data-bs-target="#howtoTips" type="button" role="tab" aria-controls="howtoTips" aria-selected="false"><i class="fas fa-lightbulb" aria-hidden="true"></i>Tips</button></li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- Start -->
+                        <section class="tab-pane fade show active" id="howtoStart" role="tabpanel" aria-labelledby="howtoTab-start" tabindex="0">
+                            <p class="howto-lead">Four steps from an empty grid to new flowers.</p>
+                            <ol class="howto-steps">
+                                <li class="howto-step">
+                                    <span class="howto-icon is-rose" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span class="howto-num">1</span>
+                                    <strong>Pick your patch</strong>
+                                    <span>Above the grid. Only flowers that grow there are offered.</span>
+                                    <button type="button" class="btn btn-outline-pink btn-sm rounded-pill" data-howto="patch">Choose patch</button>
+                                </li>
+                                <li class="howto-step">
+                                    <span class="howto-icon is-green" aria-hidden="true"><i class="fas fa-hand-pointer"></i></span>
+                                    <span class="howto-num">2</span>
+                                    <strong>Plant flowers</strong>
+                                    <span>Tap an empty spot, pick a flower. Green spots can spawn.</span>
+                                    <button type="button" class="btn btn-outline-pink btn-sm rounded-pill" data-howto="grid">Show the grid</button>
+                                </li>
+                                <li class="howto-step">
+                                    <span class="howto-icon is-sky" aria-hidden="true"><i class="fas fa-box-open"></i></span>
+                                    <span class="howto-num">3</span>
+                                    <strong>Add what you own</strong>
+                                    <span>Your inventory on My Island. Plans start from it.</span>
+                                    <button type="button" class="btn btn-outline-pink btn-sm rounded-pill" data-howto="inventory">Open inventory</button>
+                                </li>
+                                <li class="howto-step">
+                                    <span class="howto-icon is-lilac" aria-hidden="true"><i class="fas fa-map-marked-alt"></i></span>
+                                    <span class="howto-num">4</span>
+                                    <strong>Get a plan</strong>
+                                    <span>One target per patch, with a layout to plant.</span>
+                                    <button type="button" class="btn btn-pink btn-sm rounded-pill" data-howto="planner">Open planner</button>
+                                </li>
+                            </ol>
+                            <p class="mt-3 mb-0"><button type="button" class="btn btn-link howto-link p-0" id="showWelcomeButton"><i class="fas fa-redo me-1" aria-hidden="true"></i>Show the getting started card again</button></p>
+                        </section>
+
+                        <!-- Grid -->
+                        <section class="tab-pane fade" id="howtoGrid" role="tabpanel" aria-labelledby="howtoTab-grid" tabindex="0">
+                            <p class="howto-lead">What the grid is telling you.</p>
+                            <div class="howto-grid-demo">
+                                <div class="howto-mini-grid" aria-hidden="true">
+                                    <span class="hm is-flower">A</span><span class="hm is-spawn"></span><span class="hm is-flower">B</span>
+                                    <span class="hm is-spawn"></span><span class="hm is-spawn"></span><span class="hm is-spawn"></span>
+                                    <span class="hm is-pattern">P</span><span class="hm is-spawn"></span><span class="hm is-off"></span>
+                                </div>
+                                <ul class="howto-legend">
+                                    <li><span class="hm is-flower" aria-hidden="true">A</span><span><strong>Flower</strong> you planted</span></li>
+                                    <li><span class="hm is-spawn" aria-hidden="true"></span><span><strong>Green spot</strong>: a new flower can spawn here</span></li>
+                                    <li><span class="hm is-pattern" aria-hidden="true">P</span><span><strong>Purple edge</strong>: a patterned flower</span></li>
+                                    <li><span class="hm is-off" aria-hidden="true"></span><span><strong>Dashed</strong>: not plantable on this plot</span></li>
+                                </ul>
+                            </div>
+                            <div class="howto-cards">
+                                <div class="howto-card">
+                                    <span class="howto-icon is-green" aria-hidden="true"><i class="fas fa-edit"></i></span>
+                                    <div><strong>Edit Mode</strong><span>Tap a spot to plant, change or remove a flower.</span></div>
+                                </div>
+                                <div class="howto-card">
+                                    <span class="howto-icon is-rose" aria-hidden="true"><i class="fas fa-eye"></i></span>
+                                    <div><strong>View Mode</strong><span>Tap a spot to see every flower it can spawn and the percentages.</span></div>
+                                </div>
+                                <div class="howto-card">
+                                    <span class="howto-icon is-lilac" aria-hidden="true"><i class="fas fa-paint-brush"></i></span>
+                                    <div><strong>Paint Mode</strong><span>
+                                        <span class="howto-chip"><i class="fas fa-ban" aria-hidden="true"></i>Disable</span> block spots
+                                        <span class="howto-chip"><i class="fas fa-copy" aria-hidden="true"></i>Copy</span> stamp a flower
+                                        <span class="howto-chip"><i class="fas fa-rainbow" aria-hidden="true"></i>Reimagine</span> mark Usahana's boost
+                                    </span></div>
+                                </div>
+                                <div class="howto-card">
+                                    <span class="howto-icon is-sky" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></span>
+                                    <div><strong>Big grids on phones</strong><span>Use the arrows above the grid to scroll sideways.</span></div>
                                 </div>
                             </div>
-                        </div>
+                        </section>
 
-                        <!-- Paint Mode -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#paintModeCollapse" aria-expanded="false" aria-controls="paintModeCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-paint-brush me-2"></i>Paint Mode
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="paintModeCollapse">
-                                    <ul class="list-group">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Enable Paint Mode:</strong> Toggle the switch to activate paint mode.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Disable Plots:</strong> Click empty cells to make them non-plantable.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Copy Flowers:</strong> Click a flower to copy it, then click another empty cell to paste the copied flower.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Reimagine:</strong> Mark plots with Usahana’s Reimagine (Optimize) ability. With at least one eligible neighbor, spawn is 100%. View ranks that plot’s combined breed results and keeps the three rarest weight ranks (tied weights share a rank). Cooldown and pity are not simulated.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Create Patterns:</strong> Use paint mode to create symmetrical designs.
-                                        </li>
+                        <!-- Toolbar -->
+                        <section class="tab-pane fade" id="howtoTools" role="tabpanel" aria-labelledby="howtoTab-tools" tabindex="0">
+                            <p class="howto-lead">Every button, in a few words.</p>
+                            <div class="howto-toolbar">
+                                <div class="howto-group">
+                                    <h6>Flowers</h6>
+                                    <ul>
+                                        <li><span class="howto-btn is-pink"><i class="fas fa-seedling"></i>Analyze</span>Percentages for the whole grid</li>
+                                        <li><span class="howto-btn is-green"><i class="fas fa-wand-magic-sparkles"></i>Plan</span>New flowers you can make here</li>
+                                        <li><span class="howto-btn is-green"><i class="fas fa-lightbulb"></i>Create</span>Recipe for any flower you want</li>
+                                        <li><span class="howto-btn"><i class="fas fa-chart-line"></i>Forecast</span>Days until a flower shows up</li>
+                                    </ul>
+                                </div>
+                                <div class="howto-group">
+                                    <h6>Mode</h6>
+                                    <ul>
+                                        <li><span class="howto-btn is-on"><i class="fas fa-edit"></i>Edit / View</span>Plant, or tap to see percentages</li>
+                                        <li><span class="howto-btn"><i class="fas fa-paint-brush"></i>Paint</span>Disable, Copy, Reimagine</li>
+                                    </ul>
+                                </div>
+                                <div class="howto-group">
+                                    <h6>Toggles</h6>
+                                    <ul>
+                                        <li><span class="howto-btn is-on"><i class="fas fa-seedling"></i>Greenhouse</span>Greenhouse percentages (custom grid and Greenhouse only)</li>
+                                        <li><span class="howto-btn"><i class="fas fa-calendar-alt"></i>Event</span>Event percentages for the event you pick</li>
+                                    </ul>
+                                </div>
+                                <div class="howto-group">
+                                    <h6>Controls</h6>
+                                    <ul>
+                                        <li><span class="howto-btn"><i class="fas fa-undo"></i>Undo</span><span class="howto-btn"><i class="fas fa-redo"></i>Redo</span>Also Ctrl/Cmd+Z</li>
+                                        <li><span class="howto-btn"><i class="fas fa-save"></i>Save</span>Keep this garden in My Gardens</li>
+                                        <li><span class="howto-btn"><i class="fas fa-cog"></i>Customize</span>Grid size, plot, event</li>
+                                        <li><span class="howto-btn"><i class="fas fa-book"></i>Glossary</span>Every flower and where it grows</li>
                                     </ul>
                                 </div>
                             </div>
-                        </div>
+                            <p class="howto-note"><i class="fas fa-mobile-alt me-1" aria-hidden="true"></i>On phones the toolbar sits at the bottom of the screen. <strong>More</strong> opens the rest.</p>
+                        </section>
 
-                        <!-- Edit vs View Mode -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#editViewModeCollapse" aria-expanded="false" aria-controls="editViewModeCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-edit me-2"></i>Edit vs View Mode
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="editViewModeCollapse">
-                                    <ul class="list-group">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Edit Mode (Default):</strong> This is the main mode for designing your garden. You can place flowers, modify existing flowers, and use paint mode to create patterns.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>View Mode:</strong> Switch to this mode to analyze your garden in detail. Click any cell to see detailed breeding information, percentages, and possible outcomes for that specific location.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Mode Toggle:</strong> Use the Edit/View toggle switch in the control panel to switch between modes. The switch shows which mode is currently active.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Cell Analysis:</strong> In View Mode, clicking any cell opens a detailed modal showing all possible breeding outcomes, percentages, and flower combinations for that specific plot.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Planning Strategy:</strong> Use Edit Mode to design your layout, then switch to View Mode to analyze breeding possibilities before finalizing your garden design.
-                                        </li>
-                                    </ul>
+                        <!-- Tips -->
+                        <section class="tab-pane fade" id="howtoTips" role="tabpanel" aria-labelledby="howtoTab-tips" tabindex="0">
+                            <p class="howto-lead">Which tool should I use?</p>
+                            <div class="howto-choose">
+                                <div class="howto-choice">
+                                    <span class="howto-q">"I want one particular flower"</span>
+                                    <span class="howto-btn is-green"><i class="fas fa-lightbulb"></i>Create</span>
+                                    <span class="howto-a">Step-by-step recipe and the best layout. Apply Layout plants it; Add to Planner saves it for that patch.</span>
+                                </div>
+                                <div class="howto-choice">
+                                    <span class="howto-q">"What can I make on this patch?"</span>
+                                    <span class="howto-btn is-green"><i class="fas fa-wand-magic-sparkles"></i>Plan</span>
+                                    <span class="howto-a">New flowers one step away, new colors first.</span>
+                                </div>
+                                <div class="howto-choice">
+                                    <span class="howto-q">"Plan my whole island"</span>
+                                    <span class="howto-btn is-pink"><i class="fas fa-map-marked-alt"></i>Planner</span>
+                                    <span class="howto-a">My Island → Planner: a target and layout for every patch.</span>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- Create a Flower -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#createFlowerCollapse" aria-expanded="false" aria-controls="createFlowerCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-magic me-2"></i>Create a Flower
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="createFlowerCollapse">
-                                    <ul class="list-group">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Getting Started:</strong> Choose a target flower that can be planted on your current plot.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Generate Plans:</strong> CAF searches for ranked breeding recipes (including fertilize-to-default patterns and multi-step chains), then solves exact layouts for the final parents when both can be planted here.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Flower Recipes:</strong> Each plan shows steps with method icons (Color Transfer, Pattern Transfer, Color Mix, Fertilize, Clone, etc.). Off-plot parent steps may be hidden.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Plot Layouts:</strong> “Recommended Layout” maximizes chance of ≥1 target on your plantable cells. Use Apply Layout to place the parents in your grid.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Analysis Features -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#analysisCollapse" aria-expanded="false" aria-controls="analysisCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-chart-pie me-2"></i>Analysis Features
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="analysisCollapse">
-                                    <ul class="list-group">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Breeding Analysis:</strong> See all possible flowers and their exact breeding probabilities from your current setup. You can analyze the entire grid ("Analyze Flowers" button) or individual plots in "View" mode.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Breeding Details:</strong> In "View" mode, how much of the final spawn chance for that flower comes from a specific breeding category, including: Color Mix, Color Transfer, Pattern Transfer, and Single Clone. A mint rainbow means that plot’s Reimagine remap influenced the result (not a separate breed-method share).
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Greenhouse Mode:</strong> Toggle for greenhouse breeding percentages (cannot toggle "ON" for event flowers or preset plot layouts).
-                                        </li>
-
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Event Mode:</strong> Simulate special event flower breeding & toggle automatic 5% event flower spawning.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Grid Customization -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#gridCustomizationCollapse" aria-expanded="false" aria-controls="gridCustomizationCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-th me-2"></i>Grid Customization
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="gridCustomizationCollapse">
-                                    <ul class="list-group">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Grid Size:</strong> Change from 1x1 to 10x10 in Settings
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Plot Layouts:</strong> Choose from real game plot layouts
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Custom Grid:</strong> Create your own custom layouts
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Clear Grid:</strong> Use "Clear Grid" to start fresh
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Mobile Optimization:</strong> Larger grids auto-adjust for mobile devices (use the arrows at the top of the grid to scroll left/right)
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Flower Types -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#flowerTypesCollapse" aria-expanded="false" aria-controls="flowerTypesCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-seedling me-2"></i>Flower Types
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="flowerTypesCollapse">
-                                    <ul class="list-group">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>General Flowers:</strong> Available year-round in specific locations
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Event Flowers:</strong> Only available during special events
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Extreme Flowers:</strong> Found in challenging locations (The Moon, Crystal Caves, etc.)
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Glossary:</strong> Use the Glossary to learn about all flower types and locations
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Advanced Features -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#advancedFeaturesCollapse" aria-expanded="false" aria-controls="advancedFeaturesCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-cogs me-2"></i>Advanced Features
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="advancedFeaturesCollapse">
-                                    <ul class="list-group">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Import/Export:</strong> Save and share your garden designs
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Dark Mode:</strong> Toggle dark theme in Settings
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Sound Effects:</strong> Enable/disable audio feedback
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Mobile Support:</strong> Optimized for touch devices
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Responsive Design:</strong> Works on all screen sizes
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Settings & Configuration -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#settingsCollapse" aria-expanded="false" aria-controls="settingsCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-cog me-2"></i>Settings & Configuration
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="settingsCollapse">
-                                    <ul class="list-group">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Settings Button:</strong> Located in the top navigation bar, opens the main settings panel where you can configure all aspects of the simulator.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Grid Settings:</strong> Change grid size (3x3 to 10x10), select real game plot layouts, or create custom layouts to match your in-game gardens.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Breeding Preferences:</strong> Toggle Greenhouse percentages and Event simulation for special breeding rates.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Event Simulation:</strong> Select specific events like "Month of Meh" or "Jam Jamboree" to simulate special breeding rates for event flowers like Eggworts or Petunias. Also toggle automatic 5% event flower spawning.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Appearance:</strong> Enable/disable sound effects, toggle dark mode, and customize the visual experience to your preference.
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Data Management:</strong> Export your garden designs to share with others, or import designs from the community using the import/export features. Supports both code or shareable URL.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Tips & Tricks -->
-                        <div class="col-md-6">
-                            <div class="tutorial-section">
-                                <h6 class="mb-3 collapsible-header" data-bs-toggle="collapse" data-bs-target="#tipsTricksCollapse" aria-expanded="false" aria-controls="tipsTricksCollapse" style="cursor: pointer;">
-                                    <i class="fas fa-lightbulb me-2"></i>Tips & Tricks
-                                    <i class="fas fa-chevron-down ms-2 collapse-icon"></i>
-                                </h6>
-                                <div class="collapse" id="tipsTricksCollapse">
-                                    <ul class="list-group">
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Adjacent Cells:</strong> Green tint shows breedable adjacent cells
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Pattern Recognition:</strong> Some patterns don't allow secondary colors (like, Glitter or Frost)
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Glossary:</strong> Read and view detailed information about each flower type, locations, and patterns
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Percentage Accuracy:</strong> All percentages include fertilizer calculations
-                                        </li>
-                                        <li class="list-group-item border-0 bg-light-pink">
-                                            <strong>Plot Planning:</strong> Use real plot layouts to plan your in-game gardens
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
+                            <ul class="howto-tips">
+                                <li><i class="fas fa-percent" aria-hidden="true"></i><span>All percentages already include fertilizer.</span></li>
+                                <li><i class="fas fa-calendar-alt" aria-hidden="true"></i><span>Event on? Pick it in Settings so event flowers can grow outdoors.</span></li>
+                                <li><i class="fas fa-star" aria-hidden="true"></i><span>Star flowers on Collection: the planner aims for them first.</span></li>
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Got a new flower? Press <strong>Got it</strong> so your inventory and plan update.</span></li>
+                                <li><i class="fas fa-file-download" aria-hidden="true"></i><span>Everything is saved in this browser. Download an Island file from My Island → Backup to keep a copy.</span></li>
+                                <li><i class="fas fa-share-alt" aria-hidden="true"></i><span>Share a garden with Export in Settings; Import opens a shared code or link.</span></li>
+                            </ul>
+                        </section>
                     </div>
                 </div>
-                <div class="modal-footer border-0">
-                    <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">
-                        <i class="fas fa-times me-1"></i>Close
-                    </button>
-                    <button type="button" class="btn btn-pink rounded-pill" onclick="window.location.href='blog.html'">
-                        <i class="fas fa-newspaper me-1"></i>Visit Blog
-                    </button>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-outline-pink rounded-pill" data-bs-dismiss="modal"><i class="fas fa-times me-1"></i>Close</button>
+                    <a class="btn btn-pink rounded-pill" href="blog.html"><i class="fas fa-newspaper me-1"></i>Visit Blog</a>
                 </div>
-        </div> 
+            </div>
+        </div>
     </div>
-</div>
 
     <!-- About Modal -->
     <div class="modal fade" id="aboutModal" tabindex="-1">
@@ -1223,47 +1492,54 @@
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body p-4">
-                    <div class="text-center mb-4">
-                        <img src="assets/logo.png" alt="HKIA Flower Simulator" class="mb-3" style="max-width: 200px;">
-                        <h4>Hello Kitty Island Adventure</h4>
-                        <h5 class="text-muted">Flower Breeding Simulator</h5>
-                        <p class="text-muted mb-0"><small>Version 2.1.4</small></p>
+                <div class="modal-body p-4 about-body">
+                    <div class="about-hero">
+                        <img src="assets/logo.png" alt="Hello Kitty Island Adventure flower generator" class="about-logo">
+                        <div>
+                            <h4 class="about-title">Flower Breeding Simulator</h4>
+                            <p class="about-sub mb-1">For Hello Kitty Island Adventure</p>
+                            <p class="about-version mb-0"><span class="about-chip">Version 3.0</span></p>
+                        </div>
                     </div>
-                    <div class="about-content">
-                        <p class="mb-3">
-                            Welcome to the ultimate flower breeding simulator for Hello Kitty Island Adventure! 
-                            This tool helps you plan and optimize your flower gardens with precision.
-                        </p>
+                    <p class="about-lead">Welcome to the ultimate flower breeding simulator for Hello Kitty Island Adventure! This tool helps you plan and optimize your flower gardens with precision.</p>
 
-                        <h6 class="mb-2">Features:</h6>
-                        <ul class="mb-3">
-                            <li>Customizable grid layouts</li>
-                            <li>All flower types, colors, and patterns from the game</li>
-                            <li>Real-time breeding analysis with percentages</li>
-                            <li>Paint mode for easy garden design</li>
-                            <li>Import/export functionality</li>
-                            <li>Mobile-friendly responsive design</li>
-                        </ul>
-                        <div class="text-center mb-3">
-                            <button class="btn btn-pink rounded-pill" id="feedbackButtonAbout">
-                                <i class="fas fa-comment-dots me-1"></i>Send Feedback / Report Bug
-                            </button>
-                        </div>
-                        <div class="text-center mb-3">
-                            <a href="blog.html" class="btn btn-outline-pink rounded-pill">
-                                <i class="fas fa-newspaper me-1"></i>Visit Developer Blog
-                            </a>
-                        </div>
-                        <p class="mb-0 text-center muted">
-                            <small>Made with ❤️ for the Hello Kitty Island Adventure community</small>
-                        </p>
-                        <p class="mb-0 text-center muted">
-                            <small>Created by @Auevi & contributors</small>
-                        </p>
-                        <p class="mb-0 text-center muted">
-                            <small><i>*This project is an unofficial, community-made project.</i></small>
-                        </p>
+                    <h6 class="about-heading">What you can do</h6>
+                    <ul class="about-features">
+                            <li class="about-feature"><span class="howto-icon is-green"><i class="fas fa-th" aria-hidden="true"></i></span><div><strong>Breeding grid</strong><span>Every real patch shape, with the percentages for each spot.</span></div></li>
+                            <li class="about-feature"><span class="howto-icon is-rose"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><div><strong>Create a Flower</strong><span>Recipes and the best layout for any flower.</span></div></li>
+                            <li class="about-feature"><span class="howto-icon is-lilac"><i class="fas fa-map-marked-alt" aria-hidden="true"></i></span><div><strong>Island planner</strong><span>One target per patch, from the flowers you own.</span></div></li>
+                            <li class="about-feature"><span class="howto-icon is-sky"><i class="fas fa-box-open" aria-hidden="true"></i></span><div><strong>My Island</strong><span>Inventory, collection checklist, targets and patches.</span></div></li>
+                            <li class="about-feature"><span class="howto-icon is-rose"><i class="fas fa-chart-line" aria-hidden="true"></i></span><div><strong>Forecast</strong><span>How many days until a flower shows up.</span></div></li>
+                            <li class="about-feature"><span class="howto-icon is-green"><i class="fas fa-folder-open" aria-hidden="true"></i></span><div><strong>My Gardens</strong><span>Save, name, share and back up your gardens.</span></div></li>
+                    </ul>
+
+                    <h6 class="about-heading">Features</h6>
+                    <ul class="about-checklist">
+                        <li><i class="fas fa-check" aria-hidden="true"></i>Customizable grid layouts</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i>All flower types, colors, and patterns from the game</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i>Real-time breeding analysis with percentages</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i>Paint mode for easy garden design</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i>Import/export functionality</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i>Mobile-friendly responsive design</li>
+                    </ul>
+
+                    <div class="about-data">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <span><strong>Your data stays in this browser.</strong> Nothing is uploaded. Download an Island file from My Island → Backup to keep a copy or move to another device.</span>
+                    </div>
+
+                    <div class="about-actions">
+                        <button type="button" class="btn btn-pink rounded-pill" id="feedbackButtonAbout">
+                            <i class="fas fa-comment-dots me-1"></i>Send feedback or report a bug
+                        </button>
+                        <a href="blog.html" class="btn btn-outline-pink rounded-pill">
+                            <i class="fas fa-newspaper me-1"></i>Developer blog
+                        </a>
+                    </div>
+
+                    <div class="about-credits">
+                        <p class="mb-1"><i class="fas fa-heart" aria-hidden="true"></i> Made for the Hello Kitty Island Adventure community by @Auevi and contributors.</p>
+                        <p class="mb-0">An unofficial, community-made project.</p>
                     </div>
                 </div>
             </div>
@@ -1675,7 +1951,7 @@
                                         </li>
                                         <li class="mb-2">
                                             <strong>Greenhouse toggle</strong>
-                                            <p class="small text-muted mb-0">Affects whether clone farming plans and layouts are offered.</p>
+                                            <p class="small text-muted mb-0">Affects whether clone plans and layouts are offered.</p>
                                         </li>
                                         <li>
                                             <strong>Large grids</strong>
@@ -2032,12 +2308,18 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom Grid Manager -->
+    <script src="engine.js"></script>
     <script src="custom-grid.js"></script>
     <!-- Glossary Manager -->
     <script src="glossary.js"></script>
     <!-- Create a Flower planner -->
     <script src="create-flower.js"></script>
     <!-- Custom JS -->
+    <script src="gardens.js"></script>
+    <script src="forecast-ui.js"></script>
+    <script src="collection.js"></script>
+    <script src="island.js"></script>
+    <script src="planner.js"></script>
     <script src="script.js"></script>
     <!-- Compression Library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.0.4/pako.min.js"></script>

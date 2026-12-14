@@ -594,3 +594,147 @@ body {
         font-size: 1rem;
     }
 }
+
+/* ===== Cozy garden theme (matches the simulator; tokens come from styles.css) ===== */
+:root,
+[data-theme="dark"] {
+    --primary-pink: var(--rose);
+    --secondary-pink: var(--rose-hover);
+    --dark-text: var(--ink);
+    --medium-text: var(--ink);
+    --light-text: var(--ink-muted);
+    --text-color: var(--ink-muted);
+    --border-color: var(--line);
+    --bg-color: var(--cream);
+    --card-bg: var(--surface);
+    --shadow-light: var(--shadow-cozy);
+    --shadow-medium: var(--shadow-lift);
+    --shadow-pink: var(--shadow-cozy);
+}
+body { background-color: transparent; }
+.logo-img { width: auto; height: 40px; }
+
+.blog-header {
+    background: linear-gradient(120deg, var(--rose-tint) 0%, var(--surface) 50%, var(--leaf-tint) 100%) !important;
+    color: var(--ink);
+    border: 1px solid var(--line) !important;
+    box-shadow: var(--shadow-cozy) !important;
+}
+.blog-header h1 { color: var(--rose-ink); text-shadow: none; }
+.blog-header p { color: var(--ink-muted); opacity: 1; }
+.blog-header .badge {
+    background: var(--surface) !important;
+    border: 1px solid var(--line-strong);
+    color: var(--rose-ink) !important;
+}
+
+.category-menu,
+.blog-post.card { background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: var(--shadow-cozy); }
+
+.btn-outline-pink { border-color: var(--line-strong); color: var(--rose-ink); background: var(--surface); }
+.btn-outline-pink:hover,
+.btn-outline-pink.active {
+    background-color: var(--rose-tint) !important;
+    border-color: var(--rose) !important;
+    color: var(--rose-ink) !important;
+    box-shadow: none;
+}
+.badge.bg-pink { background: var(--rose) !important; color: #fff !important; box-shadow: none; }
+[data-theme="dark"] .badge.bg-pink { color: #1b2420 !important; }
+
+.nav-link.active,
+.nav-link.active:hover { color: var(--rose-ink) !important; background-color: var(--rose-tint) !important; }
+
+#darkModeToggle {
+    background: var(--rose-soft);
+    border: 1.5px solid var(--line-strong);
+    color: var(--rose-ink);
+    box-shadow: none;
+}
+#darkModeToggle:hover { background: var(--rose-tint); border-color: var(--rose); color: var(--rose-ink); }
+[data-theme="dark"] #darkModeToggle,
+[data-theme="dark"] #darkModeToggle:hover { background: var(--surface-2); border-color: var(--line-strong); color: var(--rose-ink); }
+@media (min-width: 992px) {
+    #darkModeToggle { top: 13px; right: 16px; width: 40px; height: 40px; font-size: 1rem; z-index: 1031; }
+    nav.navbar > .container-fluid,
+    nav.navbar > .container { padding-right: 64px; }
+}
+.blog-header .muted,
+.blog-header .muted small { color: var(--ink-muted) !important; opacity: 1; }
+
+/* ---------- Tips post pictures (HTML/CSS mockups that follow the site theme) ---------- */
+.tip-figure {
+    margin: 1rem 0 1.4rem;
+    padding: 1rem;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+}
+.tip-figure figcaption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--ink-muted); }
+.tip-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+.tip-flow li {
+    flex: 1 1 8rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center;
+    padding: 0.7rem 0.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 0.8rem;
+    font-size: 0.85rem; color: var(--ink-muted); position: relative;
+}
+.tip-flow li strong { color: var(--ink); font-size: 0.9rem; }
+.tip-flow .tip-num {
+    width: 1.9rem; height: 1.9rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--rose-tint); color: var(--rose-ink); font-weight: 700;
+}
+.tip-flow.is-leaf .tip-num { background: var(--leaf-tint); color: var(--leaf-ink); }
+.tip-mock { background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.8rem 0.9rem; }
+.tip-row { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; }
+.tip-row + .tip-row { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
+.tip-swatch { width: 1.8rem; height: 1.8rem; border-radius: 999px; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line-strong); }
+.tip-row-name { font-weight: 600; color: var(--ink); }
+.tip-row-how { font-size: 0.82rem; color: var(--ink-muted); }
+.tip-tag { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: var(--leaf-tint); color: var(--leaf-ink); }
+.tip-row-side { display: flex; align-items: center; gap: 0.4rem; }
+.tip-pct { font-weight: 700; color: var(--rose-ink); min-width: 3rem; text-align: right; }
+.tip-layout { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; }
+.tip-figure .howto-mini-grid { grid-template-columns: repeat(var(--cols, 3), 2.6rem); }
+.hm.is-dotted { background: transparent; border: 2px dotted var(--leaf); }
+.tip-list { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--ink-muted); }
+.tip-list strong { color: var(--ink); }
+.tip-tabs { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.tip-tab { background: var(--surface); border: 1px solid var(--line); border-radius: 0.8rem; padding: 0.7rem; font-size: 0.82rem; color: var(--ink-muted); }
+.tip-tab strong { display: flex; align-items: center; gap: 0.4rem; color: var(--ink); font-size: 0.92rem; margin-bottom: 0.2rem; }
+.tip-tab i { color: var(--rose-ink); }
+.tip-bar { display: flex; height: 1.6rem; border-radius: 999px; overflow: hidden; border: 1px solid var(--line-strong); }
+.tip-bar span { display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 600; }
+.tip-bar .is-planted { background: var(--leaf-tint); color: var(--leaf-ink); }
+.tip-bar .is-free { background: var(--rose-tint); color: var(--rose-ink); }
+.tip-card { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; max-width: 34rem; }
+.tip-card-title { font-weight: 700; color: var(--ink); }
+.tip-card-meta { font-size: 0.8rem; color: var(--ink-muted); }
+.tip-badge { display: inline-block; padding: 0.05rem 0.5rem; margin: 0.3rem 0.25rem 0 0; border-radius: 999px; font-size: 0.72rem; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-muted); }
+.tip-icons { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
+.tip-icons .howto-btn { font-size: 0.78rem; }
+@media (max-width: 575.98px) {
+    .tip-row { grid-template-columns: auto 1fr; }
+    .tip-row-side { grid-column: 2; }
+    .tip-card { grid-template-columns: 1fr; }
+}
+/* Dark mode: the post text rule above recolors every span/i; give the pictures their own colors back. */
+[data-theme="dark"] .post-content .tip-figure .howto-btn,
+[data-theme="dark"] .post-content .tip-figure .howto-btn i,
+[data-theme="dark"] .post-content .tip-figure .tip-pct,
+[data-theme="dark"] .post-content .tip-figure .tip-num,
+[data-theme="dark"] .post-content .tip-figure .tip-tab i,
+[data-theme="dark"] .post-content .tip-figure .tip-bar .is-free { color: var(--rose-ink) !important; }
+[data-theme="dark"] .post-content .tip-figure .howto-btn.is-pink,
+[data-theme="dark"] .post-content .tip-figure .howto-btn.is-pink i { color: #1b2420 !important; }
+[data-theme="dark"] .post-content .tip-figure .howto-btn.is-green,
+[data-theme="dark"] .post-content .tip-figure .howto-btn.is-green i,
+[data-theme="dark"] .post-content .tip-figure .howto-btn.is-on,
+[data-theme="dark"] .post-content .tip-figure .howto-btn.is-on i,
+[data-theme="dark"] .post-content .tip-figure .tip-tag,
+[data-theme="dark"] .post-content .tip-figure .is-leaf .tip-num,
+[data-theme="dark"] .post-content .tip-figure .is-leaf .tip-num i,
+[data-theme="dark"] .post-content .tip-figure .tip-bar .is-planted { color: var(--leaf-ink) !important; }
+[data-theme="dark"] .post-content .tip-figure .hm { color: var(--ink) !important; }
+[data-theme="dark"] .post-content .tip-figure figcaption,
+[data-theme="dark"] .post-content .tip-figure .tip-row-how,
+[data-theme="dark"] .post-content .tip-figure .tip-card-meta { color: var(--ink-muted) !important; }
