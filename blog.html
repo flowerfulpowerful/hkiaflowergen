@@ -170,6 +170,55 @@
                  <article class="blog-post card mb-4" data-category="updates">
                     <div class="card-body">
                         <h2 class="card-title h4">
+                            <i class="fas fa-wrench me-2 text-pink"></i>Version 3.1 - Reimagine Fixes
+                        </h2>
+                        <div class="post-meta mb-3">
+                            <span class="badge bg-pink me-2">
+                                <i class="fas fa-calendar me-1"></i>December 14, 2026
+                            </span>
+                            <span class="badge bg-outline-pink">
+                                <i class="fas fa-tag me-1"></i>Updates
+                            </span>
+                        </div>
+                    <div class="post-content">
+                        <p>A big thank you to everyone who sent in Reimagine setups that didn't add up! Every fix below was checked against the game itself (version 3.1.8), pair by pair.</p>
+
+                        <h5>Reimagine Percentages</h5>
+                        <ul>
+                            <li><strong>One pattern color per pair:</strong> when a pair of flowers can make patterned flowers, the game picks one pattern color for that pair at random (50/50), and every patterned flower from that pair gets it. For example, Frostfeather Orange Ombre Sky next to Blazebulb Orange Ombre Red makes both Ombrés Sky, or both Red, never one of each. Reimagine then picks from the rarest flowers after that color is chosen.</li>
+                            <li><strong>What was wrong:</strong> the generator split those flowers into two half-size results, one for each color, and treated the halves as separate rare flowers. Those halves could take the rare Reimagine spots and push real results off the list.</li>
+                            <li><strong>Neighbor order no longer matters:</strong> swapping two flowers around a Reimagine plot could change the percentages. For example, Blazebulb showed 47.5% and Marigold only 2.5% in a setup where they're really 20.83% each. Now the same flowers always give the same percentages, wherever they sit.</li>
+                            <li><strong>Missing results are back:</strong> flowers that could really appear, like a White Frost Poinsettia (21.25% in one setup) or a Sky Frost Frostfeather on Icy Peak (42.29%), were missing or far too low before.</li>
+                            <li>Normal plots (without Reimagine) were not affected.</li>
+                        </ul>
+
+                        <h5>Breeding Pairs</h5>
+                        <ul>
+                            <li><strong>Two identical patterned flowers:</strong> each patterned parent adds its own 1% patterned copy, and it keeps its own pattern color. Two identical patterned flowers make that copy 2% of the time, with their pattern color, not reset to white.</li>
+                            <li><strong>Color mixes:</strong> two different colors that mix (like Red and Blue) give 35% each parent's color and 30% the mixed color, not an even three-way split.</li>
+                        </ul>
+
+                        <h5>Confirmed Against the Game</h5>
+                        <ul>
+                            <li>Pattern transfers between different flower types: each parent's patterned copy and the transfer onto that type add up into one result.</li>
+                            <li>Event flowers outdoors while their event is off can't make their own flowers, but they still pass their pattern on to the flowers next to them.</li>
+                            <li>Different flower types with different main colors only swap colors (45% / 45% / 10%), with no pattern transfer.</li>
+                        </ul>
+
+                        <h5>Phone Toolbar</h5>
+                        <ul>
+                            <li>The bottom bar is a little taller, and its buttons sit higher, so they're easier to reach.</li>
+                            <li>The <strong>More</strong> button now has a solid background, so buttons scrolling underneath it don't show through.</li>
+                        </ul>
+
+                        <p><strong>Tip:</strong> every extra pair around a Reimagine plot adds more rare flowers that can push your target off the list. Fewer, cleaner pairs give your target a better chance! 🌸</p>
+                    </div>
+                    </div>
+                 </article>
+
+                 <article class="blog-post card mb-4" data-category="updates">
+                    <div class="card-body">
+                        <h2 class="card-title h4">
                             <i class="fas fa-gift me-2 text-pink"></i>Version 3.0 - Happy Holidays!
                         </h2>
                         <div class="post-meta mb-3">

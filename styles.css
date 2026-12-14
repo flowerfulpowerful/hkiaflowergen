@@ -5780,7 +5780,7 @@ nav.navbar {
 
 @media (max-width: 767.98px) {
     /* Room so the dock never covers the end of the page. */
-    #simulatorView { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+    #simulatorView { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important; }
 
     #toolbarPanel {
         position: fixed;
@@ -5789,7 +5789,8 @@ nav.navbar {
         bottom: 0;
         z-index: 1020;
         margin: 0;
-        padding: 0.55rem 0.6rem calc(0.55rem + env(safe-area-inset-bottom, 0px)) !important;
+        /* Extra room under the buttons lifts them off the very bottom of the screen. */
+        padding: 0.8rem 0.7rem calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
         border-radius: 1.1rem 1.1rem 0 0 !important;
         border-bottom: none !important;
         box-shadow: 0 -6px 20px rgba(120, 60, 80, 0.14) !important;
@@ -5820,15 +5821,15 @@ nav.navbar {
         flex: none;
         white-space: nowrap;
         padding: 0.4rem 0.8rem;
-        font-size: 0.88rem;
-        min-height: 40px;
+        font-size: 0.9rem;
+        min-height: 44px;
     }
     #toolbarPanel .toolbar-more {
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
         flex: none;
-        min-height: 40px;
+        min-height: 44px;
         padding: 0.4rem 0.85rem;
         border-radius: 999px;
         border: 1.5px solid var(--rose);
@@ -5839,13 +5840,45 @@ nav.navbar {
         font-weight: 700;
         white-space: nowrap;
     }
-    /* More stays in view at the right while the row scrolls. */
+    /* More stays in view at the right while the row scrolls. The button itself is a square strip in
+       the bar's color (so buttons scrolling under it are cut off by a straight edge, with a soft fade
+       on the left); the pink pill is drawn on top by ::after. */
     #toolbarPanel:not(.is-open) .toolbar-more {
         position: sticky;
         right: 0;
+        z-index: 2;
         margin-left: auto;
-        box-shadow: -10px 0 10px var(--surface), 14px 0 0 var(--surface);
+        border: none;
+        border-radius: 0;
+        background: var(--surface);
+        padding-left: calc(0.85rem + 14px);
+        min-height: 44px;
+        box-shadow: 14px 0 0 var(--surface);
     }
+    #toolbarPanel:not(.is-open) .toolbar-more::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 14px;
+        right: 0;
+        z-index: -1;
+        border-radius: 999px;
+        border: 1.5px solid var(--rose);
+        background: var(--rose-tint);
+    }
+    #toolbarPanel:not(.is-open) .toolbar-more::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -18px;
+        width: 18px;
+        background: linear-gradient(to right, transparent, var(--surface));
+        pointer-events: none;
+    }
+    #toolbarPanel:not(.is-open) .toolbar-more:focus-visible { outline: none; }
+    #toolbarPanel:not(.is-open) .toolbar-more:focus-visible::after { outline: 3px solid var(--rose); outline-offset: 2px; }
     #toolbarPanel .toolbar-more:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
 
     /* Open: the full toolbar as a sheet, Done at the top. */
@@ -5861,7 +5894,7 @@ nav.navbar {
     #toolbarPanel.is-open .toolbar-groups { grid-template-columns: 1fr; }
 
     /* Toasts sit above the dock. */
-    .toast-notification { bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important; }
+    .toast-notification { bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 
 /* ===== Paint mode: same soft "on" look as the other toggles (no blue/purple) ===== */
@@ -6597,7 +6630,7 @@ nav.navbar {
         top: auto;
         left: 12px;
         right: 12px;
-        bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(104px + env(safe-area-inset-bottom, 0px));
         max-width: none;
         align-items: stretch;
         flex-direction: column;
