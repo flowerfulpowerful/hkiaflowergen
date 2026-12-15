@@ -418,9 +418,10 @@
                         <li>The chance is "at least one spawns on this patch on a day you fertilize everything", from the same layout search and percentages as Create a Flower.</li>
                         <li>The Greenhouse is kept for extremophiles and for event flowers whose event isn't on. While the event you pick in Settings is on, its flower grows outdoors and can use up to 3 patches.</li>
                         <li>Updating keeps a patch's target while it's still missing and the flowers planted there still serve it.</li>
+                        <li>Every patch plants from the same inventory. Copies used on one patch aren't offered to the next, so if the best layout needs more than you have free, that patch gets a smaller layout (marked "Smaller layout"), or stays empty with the reason. When your copies can't fill a big patch, the plan goes on the smallest patch that does about as well, so the big ones stay open for other flowers.</li>
                         <li>The trash button takes one patch out of the plan; Clear plan removes them all. Update plan gives empty patches a new target.</li>
                         <li>The arrows button moves a plan to another unlocked patch where the flower and its parents grow, with a new layout for that shape. Update plan leaves it there.</li>
-                        <li>Want a flower of your own choosing? In Create a Flower, pick a patch, generate plans and press <strong>Add to Planner</strong> on a layout. It's marked "From Create" and stays through updates until you get the flower.</li>
+                        <li>Want a flower of your own choosing? In Create a Flower, pick a patch, generate plans and press <strong>Add to Planner</strong> on a layout. It's marked "CAF" and stays through updates until you get the flower.</li>
                         <li>Fillers are off: a filler next to a spawn spot changes that spot's percentages, and there's no solid check that it doesn't.</li>
                         <li>Event dates aren't guessed. The plan uses the event you choose in Settings.</li>
                     </ul>
@@ -452,6 +453,11 @@
                 </span>
             </div>
             <p class="small text-muted mb-2" id="collectionTypeNote" hidden></p>
+            <div class="cc-bulk" role="group" aria-label="Quick add for this flower">
+                <span class="cc-bulk-label">I have</span>
+                <button type="button" class="cc-bulk-btn" data-bulk-add="defaults" title="I have every default color of this flower (adds one of each)" aria-label="I have every default color of this flower">Default colors</button>
+                <button type="button" class="cc-bulk-btn" data-bulk-add="solids" title="I have all the solids on this checklist (adds one of each)" aria-label="I have all the solids on this checklist">All solids</button>
+            </div>
             <div class="cc-checklist">
                 <div class="cc-matrix" id="collectionMatrix"></div>
                 <div class="cc-detail" id="collectionDetail" aria-live="polite"></div>
@@ -497,6 +503,11 @@
                             <div><label class="form-label small mb-1" for="findCount">How many</label><input type="number" min="1" value="1" class="form-control form-control-sm cc-count-input" id="findCount"></div>
                             <button type="button" class="btn btn-pink btn-sm rounded-pill" id="findAddButton"><i class="fas fa-plus me-1"></i>Add to inventory</button>
                             <button type="button" class="btn btn-outline-pink btn-sm rounded-pill ms-auto" id="findFromGridButton" title="Copy every flower on the simulator grid into your inventory"><i class="fas fa-th me-1"></i>Add my grid's flowers</button>
+                        </div>
+                        <div class="cc-bulk cc-bulk-form" role="group" aria-label="Quick add for the chosen flower">
+                            <span class="cc-bulk-label">I have</span>
+                            <button type="button" class="cc-bulk-btn" data-bulk-add="defaults" data-bulk-from="find" title="I have every default color of the chosen flower (adds one of each)" aria-label="I have every default color of the chosen flower">Default colors</button>
+                            <button type="button" class="cc-bulk-btn" data-bulk-add="solids" data-bulk-from="find" title="I have all the solids of the chosen flower (adds one of each)" aria-label="I have all the solids of the chosen flower">All solids</button>
                         </div>
                     </div>
                     </div>
